@@ -98,8 +98,6 @@ class TimingModule(lmb.LOERICModule):
                 self._last_qpm = qpm
                 ret_val.append(le.Tempo(qpm=qpm, time=element.time))
 
-        if not isinstance(element, (le.NullEvent, le.ContourValue)):
-            print(ret_val)
         return ret_val
 
     def _process_element(

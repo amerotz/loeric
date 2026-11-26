@@ -26,6 +26,7 @@ import loeric.core.modules.base as lmb
 import loeric.core.paths as lp
 
 logger = logging.getLogger(__name__)
+# logger.setLevel(logging.DEBUG)
 
 
 class OrnamentConfig(pdt.BaseModel):
