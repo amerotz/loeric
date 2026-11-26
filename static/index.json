@@ -1,14 +1,14 @@
 {
   "The Bonniest Lass in All the World": {
-    "configs": ["interactive_phrasing.json", "errors.json" ],
+    "configs": ["interactive_phrasing.json", "errors.json", "passaggi.json"],
     "default": ""
   },
   "The Bonniest Lass in All the World (Var. 1)": {
-    "configs": ["interactive_phrasing.json", "errors.json" ],
+    "configs": ["interactive_phrasing.json", "errors.json", "passaggi.json"],
     "default": ""
   },
   "The Bonniest Lass in All the World (Var. 2)": {
-    "configs": ["interactive_phrasing.json", "errors.json" ],
+    "configs": ["interactive_phrasing.json", "errors.json", "passaggi.json"],
     "default": ""
   },
   "Dan Dowd's": {
