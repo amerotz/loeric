@@ -44,7 +44,7 @@ class MIDIContourAnalyserConfig(MIDIAnalyserConfig):
     :param controls: mapping of control names to MIDI CC numbers (0–127).
     """
 
-    controls: dict[str, int]
+    controls: dict[str, int | Literal["pitchwheel"]]
     type: Literal["midi_cc"]
 
     @pdt.field_validator("controls")
@@ -54,9 +54,16 @@ class MIDIContourAnalyserConfig(MIDIAnalyserConfig):
 
         :raises ValueError: if any CC number is outside 0–127.
         """
-        invalid = {k: cc for k, cc in v.items() if not 0 <= cc <= 127}
-        if invalid:
-            raise ValueError(f"CC numbers must be in 0–127, got: {invalid}")
+        for n, c in v.items():
+            if type(c) is str:
+                invalid = c != "pitchwheel"
+            else:
+                invalid = c < 0 or c > 127
+            if invalid:
+                raise ValueError(
+                    f"Control values must be 'pitchwheel' or numbers in range in 0–127, got: '{c}'"
+                )
+
         return v
 
 
@@ -143,21 +150,24 @@ class MIDIContourAnalyser(MIDIAnalyser):
         """
         if not self._active:
             return
-        if not message.is_cc():
-            return
 
-        events = []
-        for name, cc_number in self._controls.items():
-            if message.control == cc_number:
-                event = le.ContourValue(
-                    name=name,
-                    value=message.value / 127.0,
-                )
-                events.append(event)
-                logger.info(f"{event.name}: {event.value:.2f}")
+        if message.type == "pitchwheel" or message.is_cc():
 
-        if events:
-            self._control_events = events
+            events = []
+            for name, control in self._controls.items():
+                value = None
+                if message.type == "pitchwheel" and control == "pitchwheel":
+                    value = (message.pitch + 8192) / 16384
+                elif message.is_cc() and message.control == control:
+                    value = message.value / 127.0
+
+                if value is not None:
+                    event = le.ContourValue(name=name, value=value)
+                    events.append(event)
+                    logger.info(f"{event.name}: {event.value:.2f}")
+
+            if events:
+                self._control_events = events
 
 
 @lp.expose("_controls", "controls")
