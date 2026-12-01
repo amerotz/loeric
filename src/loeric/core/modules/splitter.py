@@ -62,8 +62,9 @@ class SplitterModule(lmb.LOERICModule):
         """
         ret = []
         # run it through the modules
-        out_a = self._module_a(copy.copy(element))
-        out_b = self._module_b(copy.copy(element))
+        element_b = copy.copy(element)
+        out_a = self._module_a(element, window)
+        out_b = self._module_b(element_b, window)
 
         # merge the outputs
         ret.extend(out_a)

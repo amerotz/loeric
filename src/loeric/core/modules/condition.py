@@ -126,11 +126,11 @@ class ConditionalModule(lmb.LOERICModule):
         :param element: the element to process.
         """
         if not element.is_performable:
-            val = self._module(copy.deepcopy(element), window)
+            val = self._module(copy.copy(element), window)
 
         if self._condition(element):
             if element.is_performable:
-                val = self._module(copy.deepcopy(element), window)
+                val = self._module(copy.copy(element), window)
             return val
         else:
             return [element]
