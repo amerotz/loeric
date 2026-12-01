@@ -79,3 +79,4 @@ class TransposeModule(lmb.LOERICModule):
     def _set_steps(self, value):
         self._steps = value
         self._send_key = True
+        self._key_signature.transpose(self._steps)
