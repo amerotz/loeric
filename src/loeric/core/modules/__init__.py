@@ -33,6 +33,10 @@ from loeric.core.modules.condition import (
 )
 from loeric.core.modules.drones import DroneModule, DroneModuleConfig
 from loeric.core.modules.dynamics import DynamicsModule, DynamicsModuleConfig
+from loeric.core.modules.gate import (
+    GateModule,
+    GateModuleConfig,
+)
 from loeric.core.modules.harmony import HarmonyModule, HarmonyModuleConfig
 from loeric.core.modules.legato import LegatoModule, LegatoModuleConfig
 from loeric.core.modules.ornament import OrnamentModule, OrnamentModuleConfig
@@ -40,13 +44,17 @@ from loeric.core.modules.score_tracker import (
     ScoreTrackerModule,
     ScoreTrackerModuleConfig,
 )
+from loeric.core.modules.splitter import SplitterModule, SplitterModuleConfig
 from loeric.core.modules.swing import SwingModule, SwingModuleConfig
 from loeric.core.modules.synchroniser import (
     SynchroniserModule,
     SynchroniserModuleConfig,
 )
 from loeric.core.modules.timing import TimingModule, TimingModuleConfig
-from loeric.core.modules.transpose import TransposeModule, TransposeModuleConfig
+from loeric.core.modules.transpose import (
+    TransposeModule,
+    TransposeModuleConfig,
+)
 from loeric.core.modules.utils import (
     LoggerModule,
     LoggerModuleConfig,
@@ -70,7 +78,9 @@ ModuleConfig = Annotated[
     | ChainModuleConfig
     | ScoreTrackerModuleConfig
     | TaggerModuleConfig
-    | SynchroniserModuleConfig,
+    | SynchroniserModuleConfig
+    | GateModuleConfig
+    | SplitterModuleConfig,
     pdt.Field(discriminator="type"),
 ]
 
@@ -103,6 +113,8 @@ def create_module(module_name: str, **kwargs):
         "chain": ChainModule,
         "score_tracker": ScoreTrackerModule,
         "synchroniser": SynchroniserModule,
+        "splitter": SplitterModule,
+        "gate": GateModule,
     }
 
     cls = _registry.get(kwargs["type"])

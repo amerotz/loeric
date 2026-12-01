@@ -63,6 +63,8 @@ def _process_recursive(config):
     for special in [
         "modules",
         "module",
+        "module_a",
+        "module_b",
         "input",
         "output",
         "analysers",

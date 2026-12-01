@@ -42,6 +42,7 @@ class ChainModule(lmb.LOERICModule):
         self._modules = []
         self._is_online = False
 
+        modules = dict(sorted(modules.items(), key=lambda x: x[1].get("order", 0)))
         for m in modules:
             module = lm.create_module(m, **modules[m])
             self._is_online = self._is_online or module.is_online

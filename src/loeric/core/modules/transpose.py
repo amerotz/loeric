@@ -27,6 +27,7 @@ class TransposeModuleConfig(lmb.BaseModuleConfig):
     """
 
     steps: float = 0.0
+    diatonic: bool = False
     type: Literal["transpose"]
 
 
@@ -36,10 +37,11 @@ class TransposeModule(lmb.LOERICModule):
 
     config_class = TransposeModuleConfig
 
-    def __init__(self, steps: float, **kwargs):
+    def __init__(self, steps: float, diatonic: bool, **kwargs):
         super().__init__(**kwargs)
 
         self._steps = steps
+        self._diatonic = diatonic
         self._name = "transpose"
 
     def _process(
@@ -51,10 +53,17 @@ class TransposeModule(lmb.LOERICModule):
 
         :param element: the element to process.
         """
-        if (
-            isinstance(element, le.Note)
-            or isinstance(element, le.Chord)
-            or isinstance(element, le.KeySignature)
-        ):
-            element.transpose(self._steps)
+        if self._diatonic:
+            if isinstance(element, le.Note):
+                new_note = self._key_signature.degree_add(element.pitch, self._steps)
+                diff = new_note - element.pitch
+                element.transpose(diff)
+
+        else:
+            if (
+                isinstance(element, le.Note)
+                or isinstance(element, le.Chord)
+                or isinstance(element, le.KeySignature)
+            ):
+                element.transpose(self._steps)
         return [element]

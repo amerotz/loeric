@@ -12,6 +12,7 @@
 #
 # You should have received a copy of the GNU General Public License
 # along with LOERIC. If not, see <https://www.gnu.org/licenses/>.
+import copy
 import logging
 from typing import Any, Literal
 
@@ -93,7 +94,7 @@ class LOERICCondition:
             return self._operation(getattr(element, self._attribute), self._value)
 
         else:
-            logger.warning(f"{element} has no attribute {self._attribute}.")
+            logger.debug(f"{element} has no attribute {self._attribute}.")
             return False
 
     def __call__(self, element):
@@ -125,11 +126,11 @@ class ConditionalModule(lmb.LOERICModule):
         :param element: the element to process.
         """
         if not element.is_performable:
-            val = self._module(element, window)
+            val = self._module(copy.deepcopy(element), window)
 
         if self._condition(element):
             if element.is_performable:
-                val = self._module(element, window)
+                val = self._module(copy.deepcopy(element), window)
             return val
         else:
             return [element]
