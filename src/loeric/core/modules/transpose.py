@@ -13,6 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with LOERIC. If not, see <https://www.gnu.org/licenses/>.
 
+import copy
 from typing import Literal
 
 import loeric.core.element as le
@@ -43,6 +44,7 @@ class TransposeModule(lmb.LOERICModule):
         self._steps = steps
         self._diatonic = diatonic
         self._name = "transpose"
+        self._send_key = False
 
     def _process(
         self,
@@ -66,4 +68,14 @@ class TransposeModule(lmb.LOERICModule):
                 or isinstance(element, le.KeySignature)
             ):
                 element.transpose(self._steps)
-        return [element]
+
+        out = []
+        if self._send_key:
+            out.append(copy.copy(self._key_signature))
+            self._send_key = False
+        out.append(element)
+        return out
+
+    def _set_steps(self, value):
+        self._steps = value
+        self._send_key = True
