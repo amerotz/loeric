@@ -165,7 +165,10 @@ def get_available_configs(
     default_name = tune_config.get("default")
 
     # Create ConfigInfo objects for all configs
-    config_infos = [lsm.ConfigInfo(id=c, name=c) for c in configs_list]
+    config_infos = [
+        lsm.ConfigInfo(id=c, name=c.replace(".json", "").replace("_", " ").capitalize())
+        for c in configs_list
+    ]
 
     # Create default config info
     default_config = None
@@ -266,8 +269,6 @@ async def start_loeric(
         RESPONSIVENESS_PATH = config.get("variables").get("site_responsiveness_path")
 
         config = lc.process_config(config)
-
-        print(json.dumps(config, indent=2))
 
         # change transpose
         try:

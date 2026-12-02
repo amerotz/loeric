@@ -1,4 +1,12 @@
 {
+  "variables": {
+    "var_drone_bind": "drone",
+    "var_velocity_bind": "velocity",
+    "var_swing_bind": "swing",
+    "var_tempo_bind": "tempo",
+    "var_legato_bind": "legato",
+    "var_ornament_bind": "$ornament"
+  },
   "groover": {
     "modules": {
       "ornament": {
@@ -167,12 +175,8 @@
     }
   },
   "mapper": {
-    "sources": ["intensity", "velocity", "ornament", "drone", "legato"],
+    "sources": ["intensity", "ornament"],
     "targets": [],
-    "rules": [
-      "intensity ~ velocity,ornament,drone,legato",
-      "0.5 : %velocity,%drone,%legato",
-      "1 : %ornament"
-    ]
+    "rules": ["intensity ~ ornament", "1 : %ornament"]
   }
 }
