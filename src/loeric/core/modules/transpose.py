@@ -32,8 +32,8 @@ class TransposeModuleConfig(lmb.BaseModuleConfig):
     type: Literal["transpose"]
 
 
-# TODO create diatonic mode
 @lp.expose("_steps", "steps")
+@lp.expose("_diatonic", "diatonic")
 class TransposeModule(lmb.LOERICModule):
 
     config_class = TransposeModuleConfig
@@ -41,9 +41,12 @@ class TransposeModule(lmb.LOERICModule):
     def __init__(self, steps: float, diatonic: bool, **kwargs):
         super().__init__(**kwargs)
 
+        self._name = "transpose"
+
         self._steps = steps
         self._diatonic = diatonic
-        self._name = "transpose"
+
+        self._last_steps_value = steps
         self._send_key = False
 
     def _process(
@@ -62,21 +65,27 @@ class TransposeModule(lmb.LOERICModule):
                 element.transpose(diff)
 
         else:
-            if (
-                isinstance(element, le.Note)
-                or isinstance(element, le.Chord)
-                or isinstance(element, le.KeySignature)
-            ):
+            if isinstance(element, (le.Note, le.Chord, le.KeySignature)):
                 element.transpose(self._steps)
+
+                if isinstance(element, le.KeySignature):
+                    self._key_signature.transpose(self._steps)
 
         out = []
         if self._send_key:
             out.append(copy.copy(self._key_signature))
             self._send_key = False
+
         out.append(element)
         return out
 
     def _set_steps(self, value):
         self._steps = value
         self._send_key = True
-        self._key_signature.transpose(self._steps)
+
+        # transpose key signature by
+        # difference with old value
+        # since it was already transposed
+        self._key_signature.transpose(self._steps - self._last_steps_value)
+
+        self._last_steps_value = value
