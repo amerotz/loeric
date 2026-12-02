@@ -75,6 +75,7 @@ class TransposeModule(lmb.LOERICModule):
         if self._send_key:
             out.append(copy.copy(self._key_signature))
             self._send_key = False
+            print(out)
 
         out.append(element)
         return out

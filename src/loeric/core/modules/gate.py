@@ -71,11 +71,19 @@ class GateModule(lmb.LOERICModule):
 
         :param element: the element to process.
         """
-        if not element.is_performable:
-            self._module(copy.copy(element), window)
+        el = copy.copy(element)
 
-        if self._contour_values[self._bind] >= self._threshold:
-            return self._module(copy.copy(element), window)
+        # if not performable
+        if not element.is_performable:
+            # update the module
+            out = self._module(el, window)
+            # only return if above threshold
+            if self._contour_values[self._bind] >= self._threshold:
+                return out
+        else:
+            # only compute and return if above threshold
+            if self._contour_values[self._bind] >= self._threshold:
+                return self._module(el, window)
 
         if self._through:
             return [element]
