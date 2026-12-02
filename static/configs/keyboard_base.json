@@ -1,30 +1,460 @@
 {
-  "variables": {
-    "site_responsiveness_path": "player/input/main/analysers/midi_notes/responsiveness"
-  },
-  "player": {
-    "input": {
-      "midi#main": {
-        "active": true,
-        "port": "SL:SL LINK 24:2",
-        "analysers": {
-          "midi_notes": {
-            "active": true,
-            "responsiveness": 0.5,
-            "controls": {
-              "intensity": "velocity"
-            }
-          }
-        }
-      }
-    },
-    "output": {
-      "soundfont": {
-        "active": true,
-        "device": "pulse",
-        "channels": 2,
-        "path": "/usr/share/sounds/sf2/TimGM6mb.sf2"
-      }
-    }
+ "variables": {
+  "site_responsiveness_path": "player/input/main/analysers/midi_notes/responsiveness",
+  "var_drone_bind": "drones",
+  "var_drone_threshold": 0.0
+ },
+ "groover": {
+  "modules": {
+   "splitter": {
+	"order": 4,
+	"bypass": false,
+	"module_a": {
+	 "tagger": {"tag": "UNPROC"}
+	},
+	"module_b": {
+	 "gate#low": {
+	  "bypass": false,
+	  "order": 0,
+	  "bind": "harmony",
+	  "threshold": 0.25,
+	  "through": false,
+	  "module": {
+	   "splitter": {
+		"module_a": {
+		 "transpose": {
+		  "diatonic": true,
+		  "steps": 2.0
+		 }
+		},
+		"module_b": {
+		 "gate#mid": {
+		  "bypass": false,
+		  "order": 1,
+		  "bind": "harmony",
+		  "threshold": 0.5,
+		  "through": false,
+		  "module": {
+		   "splitter": {
+			"module_a": {
+			 "transpose": {
+			  "diatonic": true,
+			  "steps": -3.0
+			 }
+			},
+			"module_b": {
+			 "gate#high": {
+			  "bypass": false,
+			  "order": 1,
+			  "bind": "harmony",
+			  "threshold": 0.75,
+			  "through": false,
+			  "module": {
+			   "chain": {
+				"modules": {
+				 "transpose": {
+				  "steps": 12
+				 },
+				 "ornament": {
+				  "bind": "ornaments",
+				  "data": {
+				   "divide": {
+					"cases": [[[0, 2]]],
+					"pitches_mean": [0, 0],
+					"pitches_std": [0, 0],
+					"velocities_mean": [1, 1],
+					"velocities_std": [0, 0],
+					"durations_mean": [1, 1],
+					"durations_std": [0.01, 0.01],
+					"probability": 1,
+					"length": 2,
+					"diatonic": true,
+					"threshold": 0,
+					"slide": false
+				   },
+				   "vibrato": {
+					"cases": [[[0, 2]]],
+					"pitches_mean": [0, 0.3, 0, -0.3, 0],
+					"pitches_std": [0.01, 0.01, 0.01, 0.01, 0.01],
+					"velocities_mean": [1, 1, 1, 1, 1],
+					"velocities_std": [0, 0, 0, 0, 0],
+					"durations_mean": [0.25, 0.25, 0.25, 0.25, 1],
+					"durations_std": [0.01, 0.01, 0.01, 0.01, 0],
+					"probability": 1,
+					"length": 2,
+					"diatonic": false,
+					"threshold": 0,
+					"slide": true
+				   },
+				   "roll_1": {
+					"cases": [
+					 [[0, 3]],
+					 [
+					  [0, 1],
+					  [0, 2]
+					 ],
+					 [
+					  [0, 2],
+					  [0, 1]
+					 ],
+					 [
+					  [0, 1],
+					  [0, 1],
+					  [0, 1]
+					 ],
+					 [
+					  [0, 1],
+					  [0, 1],
+					  [-2, 1]
+					 ],
+					 [
+					  [0, 1],
+					  [0, 1],
+					  [-1, 1]
+					 ]
+					],
+					"pitches_mean": [0, 1, 0, -1, 0],
+					"pitches_std": [0, 0, 0, 0, 0],
+					"velocities_mean": [1, 0.4, 1, 0.4, 1],
+					"velocities_std": [0, 0, 0, 0, 0],
+					"durations_mean": [1, 0.3, 0.7, 0.3, 0.7],
+					"durations_std": [0, 0.01, 0.01, 0.01, 0.01],
+					"probability": 1,
+					"length": 3,
+					"diatonic": true,
+					"threshold": 0,
+					"slide": false
+				   },
+				   "roll_2": {
+					"cases": [
+					 [
+					  [0, 1],
+					  [-2, 1],
+					  [0, 1]
+					 ],
+					 [
+					  [0, 1],
+					  [-1, 1],
+					  [0, 1]
+					 ]
+					],
+					"pitches_mean": [0, 1, 0, -1, 0],
+					"pitches_std": [0, 0, 0, 0, 0],
+					"velocities_mean": [1, 0.8, 1, 0.8, 1],
+					"velocities_std": [0, 0, 0, 0, 0],
+					"durations_mean": [1, 0.33, 0.33, 0.33, 1],
+					"durations_std": [0, 0.01, 0.01, 0.01, 0],
+					"probability": 1,
+					"length": 3,
+					"diatonic": true,
+					"threshold": 0,
+					"slide": false
+				   },
+				   "short_roll": {
+					"cases": [
+					 [[0, 2]],
+					 [
+					  [0, 1],
+					  [0, 1]
+					 ]
+					],
+					"pitches_mean": [1, 0, -1, 0],
+					"pitches_std": [0, 0, 0, 0],
+					"velocities_mean": [0.8, 1, 0.8, 1],
+					"velocities_std": [0, 0, 0, 0],
+					"durations_mean": [0.3, 0.7, 0.3, 0.7],
+					"durations_std": [0.01, 0, 0.01, 0],
+					"probability": 1,
+					"length": 2,
+					"diatonic": true,
+					"threshold": 0,
+					"slide": false
+				   },
+				   "cut_1": {
+					"cases": [
+					 [
+					  [0, 1],
+					  [0, 1]
+					 ]
+					],
+					"pitches_mean": [0, 1, 0],
+					"pitches_std": [0, 0, 0],
+					"velocities_mean": [1, 1, 1],
+					"velocities_std": [0, 0, 0],
+					"durations_mean": [0.8, 0.3, 0.9],
+					"durations_std": [0.01, 0.01, 0.01],
+					"probability": 1,
+					"length": 2,
+					"diatonic": true,
+					"threshold": 0,
+					"slide": false
+				   },
+				   "cut_2": {
+					"cases": ["beat"],
+					"pitches_mean": [1, 0],
+					"pitches_std": [0.5, 0],
+					"velocities_mean": [1, 1],
+					"velocities_std": [0, 0],
+					"durations_mean": [0.2, 0.3],
+					"durations_std": [0.01, 0.01],
+					"probability": 1,
+					"length": 0.5,
+					"diatonic": true,
+					"threshold": 0,
+					"slide": false
+				   },
+				   "strike": {
+					"cases": [
+					 [
+					  [0, 1],
+					  [0, 1]
+					 ]
+					],
+					"pitches_mean": [0, -1, 0],
+					"pitches_std": [0, 0, 0],
+					"velocities_mean": [1, 0.8, 1],
+					"velocities_std": [0, 0, 0],
+					"durations_mean": [0.8, 0.3, 0.9],
+					"durations_std": [0.01, 0.01, 0.01],
+					"probability": 1,
+					"length": 2,
+					"diatonic": true,
+					"threshold": 0,
+					"slide": false
+				   },
+				   "slide": {
+					"cases": [[[0, 2]]],
+					"pitches_mean": [-1, 0],
+					"pitches_std": [0, 0],
+					"velocities_mean": [1, 1],
+					"velocities_std": [0, 0],
+					"durations_mean": [0.4, 0.6],
+					"durations_std": [0.01, 0.01],
+					"probability": 1,
+					"length": 1,
+					"diatonic": true,
+					"threshold": 0,
+					"slide": true
+				   },
+				   "drop": {
+					"cases": ["not beat"],
+					"pitches_mean": [0],
+					"pitches_std": [0],
+					"velocities_mean": [0],
+					"velocities_std": [0],
+					"durations_mean": [0.01],
+					"durations_std": [0],
+					"probability": 0.01,
+					"length": 1,
+					"diatonic": false,
+					"threshold": 0,
+					"slide": false
+				   },
+				   "triplet_1": {
+					"cases": [
+					 [[0, 3]],
+					 [
+					  [0, 1],
+					  [0, 1],
+					  [0, 1]
+					 ]
+					],
+					"pitches_mean": [0, 0, 0, 0],
+					"pitches_std": [0, 0, 0, 0],
+					"velocities_mean": [1, 1, 1, 1],
+					"velocities_std": [0, 0, 0, 0],
+					"durations_mean": [0.5, 0.5, 1, 1],
+					"durations_std": [0.01, 0.01, 0.01, 0.01],
+					"probability": 1,
+					"length": 3,
+					"diatonic": true,
+					"threshold": 0,
+					"slide": false
+				   },
+				   "triplet_2": {
+					"cases": [
+					 [[0, 2]],
+					 [
+					  [0, 1],
+					  [0, 1]
+					 ]
+					],
+					"pitches_mean": [0, 0, 0],
+					"pitches_std": [0, 0, 0],
+					"velocities_mean": [1, 1, 1],
+					"velocities_std": [0, 0, 0],
+					"durations_mean": [0.5, 0.5, 1],
+					"durations_std": [0.01, 0.01, 0.01],
+					"probability": 1,
+					"length": 2,
+					"diatonic": true,
+					"threshold": 0,
+					"slide": false
+				   },
+				   "triplet_3": {
+					"cases": [
+					 [
+					  [0, 2],
+					  [0, 1]
+					 ]
+					],
+					"pitches_mean": [0, 0, 0, 0],
+					"pitches_std": [0, 0, 0, 0],
+					"velocities_mean": [1, 1, 1, 1],
+					"velocities_std": [0, 0, 0, 0],
+					"durations_mean": [1, 0.5, 0.5, 1],
+					"durations_std": [0.01, 0.01, 0.01, 0.01],
+					"probability": 1,
+					"length": 3,
+					"diatonic": true,
+					"threshold": 0,
+					"slide": false
+				   }
+				  }
+				 }
+				}
+			   }
+			  }
+
+			 }
+
+			}
+		   }
+		  }
+		 }
+		}
+	   }
+	  }
+	 }
+	}
+   },
+   "ornament": {
+	"order": 5,
+	"bypass": false,
+	"bind": "ornaments",
+	"required_tags": ["UNPROC"]
+   },
+   "drones": {
+	"order": 6,
+	"required_tags": ["UNPROC"]
+   }, 
+
+   "legato#bespoke": {"order": 7, "min": 0.5, "max": 1, "bind": "$legato"},
+   "ornament#errors": {
+	"order": 19,
+	"bypass": false,
+	"bind": "errors",
+	"data": {
+	 "error_chromatic": {
+	  "cases": ["not beat"],
+	  "pitches_mean": [0],
+	  "pitches_std": [4],
+	  "velocities_mean": [1],
+	  "velocities_std": [0.25],
+	  "durations_mean": [1],
+	  "durations_std": [0.5],
+	  "probability": 1,
+	  "length": 1,
+	  "diatonic": false,
+	  "threshold": 0.5,
+	  "slide": false
+	 },
+	 "error_diatonic": {
+	  "cases": ["not beat"],
+	  "pitches_mean": [0],
+	  "pitches_std": [4],
+	  "velocities_mean": [1],
+	  "velocities_std": [0.25],
+	  "durations_mean": [1],
+	  "durations_std": [0.5],
+	  "probability": 1,
+	  "length": 1,
+	  "diatonic": true,
+	  "threshold": 0.5,
+	  "slide": false
+	 },
+	 "error_slide": {
+	  "cases": ["not beat"],
+	  "pitches_mean": [0],
+	  "pitches_std": [4],
+	  "velocities_mean": [1],
+	  "velocities_std": [0.25],
+	  "durations_mean": [1],
+	  "durations_std": [0.5],
+	  "probability": 1,
+	  "length": 1,
+	  "diatonic": false,
+	  "threshold": 0.5,
+	  "slide": true
+	 }
+	}
+   },
+   "legato": {"bypass": true},
+   "transpose": {
+	"order": 20,
+	"diatonic": false
+   }
   }
+ },
+ "player": {
+  "input": {
+   "midi#joystick": {
+	"active": true,
+	"port": "SL:SL LINK 32:2",
+	"analysers": {
+	 "midi_cc": {
+	  "active": true,
+	  "controls": {
+	   "impact": 1,
+	   "x": 16,
+	   "x2": 16,
+	   "y": "pitchwheel"
+	  }
+	 }
+	}
+   },
+   "midi#main": {
+	"active": true,
+	"port": "Midi Through:Midi Through Port-0 14:0",
+	"analysers": {
+	 "midi_notes": {
+	  "active": true,
+	  "responsiveness": 0.5,
+	  "controls": {
+	   "intensity": "velocity"
+	  }
+	 }
+	}
+   }
+  },
+  "output": {
+   "soundfont": {
+	"active": true,
+	"device": "pulse",
+	"channels": 2,
+	"path": "/usr/share/sounds/sf2/TimGM6mb.sf2",
+	"velocity_range": [32, 127],
+	"samplerate": 44100
+   }
+  }
+ },
+ "mapper": {
+  "sources": ["impact", "x", "x2", "y", "velocity", "legato"],
+  "targets": ["errors", "harmony","drones"],
+  "rules": [
+   "y @ [0.5,1.0] > [0,1]",
+   "y @ [0.0,0.5] > [1,0.25]",
+   "y @ [0.5,1.0] : errors",
+   "y @ [0.0,0.5] : ornaments",
+   "x @ [0.5,1.0] > [0,1]",
+   "x @ [0.5,1.0] : drones",
+
+   "x @ [0.0,0.51] > [0,1]",
+   "x2 @ [0.0,0.51] > [1,0]",
+   "x2 @ [0.0,0.51] : %velocity,%legato",
+   "x @ [0.0,0.51] ~ velocity,legato",
+
+   "impact : harmony"
+  ]
+ }
 }
