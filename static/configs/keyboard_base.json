@@ -421,7 +421,7 @@
           "midi_cc": {
             "active": true,
             "controls": {
-              "impact": 1,
+              "intensity": 1,
               "x": 16,
               "x2": 16,
               "y": "pitchwheel"
@@ -430,7 +430,7 @@
         }
       },
       "midi#main": {
-        "active": true,
+        "active": false,
         "port": "Midi Through:Midi Through Port-0 14:0",
         "analysers": {
           "midi_notes": {
@@ -455,7 +455,7 @@
     }
   },
   "mapper": {
-    "sources": ["impact", "x", "x2", "y", "velocity", "legato"],
+    "sources": ["intensity", "x", "x2", "y", "velocity", "legato"],
     "targets": ["errors", "harmony", "drones"],
     "rules": [
       "y @ [0.5,1.0] > [0,1]",
@@ -470,7 +470,7 @@
       "x2 @ [0.0,0.51] : %velocity,%legato",
       "x @ [0.0,0.51] ~ velocity,legato",
 
-      "impact : harmony"
+      "intensity : harmony"
     ]
   }
 }

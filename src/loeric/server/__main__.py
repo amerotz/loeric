@@ -252,14 +252,16 @@ async def start_loeric(
         with open(INSTRUMENT_CONFIG_PATH / f"{instrument_model}.json", "r") as f:
             instrument_config = json.load(f)
 
-        if config is not None:
+        if config is not None and config != "default":
             # open tune config
             with open(CONFIG_PATH / config, "r") as f:
                 config = json.load(f)
         else:
             config = {}
 
-        config = lc.join_configs([base, device_base, tune_config, instrument_config, config])
+        config = lc.join_configs(
+            [base, device_base, tune_config, instrument_config, config]
+        )
 
         RESPONSIVENESS_PATH = config.get("variables").get("site_responsiveness_path")
 

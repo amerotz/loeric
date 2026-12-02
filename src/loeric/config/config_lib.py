@@ -120,6 +120,7 @@ def merge_configs(original, new_config):
             base["contours"][c] = new_config["contours"][c]
 
     if "mapper" in new_config:
-        base["mapper"]["rules"] = new_config["mapper"]["rules"]
+        if "rules" in new_config["mapper"]:
+            base["mapper"]["rules"] = new_config["mapper"]["rules"]
 
     return base

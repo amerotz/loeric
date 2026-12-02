@@ -168,9 +168,10 @@
   },
   "mapper": {
     "sources": ["intensity", "velocity", "ornament", "drone", "legato"],
+    "targets": [],
     "rules": [
       "intensity ~ velocity,ornament,drone,legato",
-      "0.5 : %velocity,drone,legato",
+      "0.5 : %velocity,%drone,%legato",
       "1 : %ornament"
     ]
   }
