@@ -80,6 +80,8 @@ class TransposeModule(lmb.LOERICModule):
                 new_note = self._key_signature.degree_add(element.pitch, self._steps)
                 diff = new_note - element.pitch
                 element.transpose(diff)
+            if isinstance(element, le.KeySignature):
+                print(element)
 
         else:
             if isinstance(element, le.Note):
