@@ -47,7 +47,7 @@ class TransposeModule(lmb.LOERICModule):
         self._diatonic = diatonic
 
         self._last_steps_value = steps
-        self._send_key = False
+        self._send_update = False
 
     def _process(
         self,
@@ -56,37 +56,63 @@ class TransposeModule(lmb.LOERICModule):
     ):
         """Transpose notes.
 
+        In chromatic mode, notes, chords and key signatures
+        are transposed by the number of steps, counted as
+        semitones. In diatonic mode, only notes are
+        transposed by the number of steps, counted
+        as diatonic steps.
+
+
         :param element: the element to process.
         """
+        if isinstance(element, le.Chord):
+            self._current_chord = copy.copy(element)
+
+        out = []
+        # TODO implement key and chord
+        # diatonic transpose
+        # and move existing logic
+        # in harmoniser module
         if self._diatonic:
+            # in diatonic mode
+            # only notes are transposed
             if isinstance(element, le.Note):
                 new_note = self._key_signature.degree_add(element.pitch, self._steps)
                 diff = new_note - element.pitch
                 element.transpose(diff)
 
         else:
-            if isinstance(element, (le.Note, le.Chord, le.KeySignature)):
+            if isinstance(element, le.Note):
                 element.transpose(self._steps)
 
-                if isinstance(element, le.KeySignature):
-                    self._key_signature.transpose(self._steps)
+            elif isinstance(element, le.KeySignature):
+                element.transpose(self._steps)
+                self._key_signature.transpose(self._steps)
 
-        out = []
-        if self._send_key:
-            out.append(copy.copy(self._key_signature))
-            self._send_key = False
-            print(out)
+            elif isinstance(element, le.Chord):
+                element.transpose(self._steps)
+                self._current_chord.transpose(self._steps)
+
+            # in non diatonic mode
+            # everything is transposed
+            if self._send_update:
+                out.append(self._key_signature)
+                out.append(self._current_chord)
+                self._send_update = False
 
         out.append(element)
+
         return out
 
     def _set_steps(self, value):
         self._steps = value
-        self._send_key = True
+        self._send_update = True
 
-        # transpose key signature by
+        # transpose key signature
+        # and chords by
         # difference with old value
         # since it was already transposed
         self._key_signature.transpose(self._steps - self._last_steps_value)
+        self._current_chord.transpose(self._steps - self._last_steps_value)
 
         self._last_steps_value = value
