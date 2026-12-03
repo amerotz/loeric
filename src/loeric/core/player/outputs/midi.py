@@ -145,7 +145,8 @@ class MIDIOutput(lob.OutputInterface):
         send_messages: bool,
         velocity_range: list[int],
         pitchbend_range: int,
-        available_channels=None**kwargs,
+        available_channels=None,
+        **kwargs,
     ):
         """Open a MIDI output port and initialise the playback state.
 
