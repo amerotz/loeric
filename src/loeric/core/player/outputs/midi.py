@@ -16,7 +16,7 @@
 import logging
 import random
 import threading
-from typing import Literal
+from typing import Literal, Optional
 
 import mido
 import numpy as np
@@ -90,6 +90,7 @@ class MIDIOutputConfig(lob.OutputInterfaceConfig):
     send_messages: bool
     velocity_range: list[int]
     pitchbend_range: int
+    available_channels: Optional[list[int]] = None
     controls: dict[str, int]
 
     @pdt.field_validator("velocity_range")
@@ -144,7 +145,7 @@ class MIDIOutput(lob.OutputInterface):
         send_messages: bool,
         velocity_range: list[int],
         pitchbend_range: int,
-        **kwargs,
+        available_channels=None**kwargs,
     ):
         """Open a MIDI output port and initialise the playback state.
 
@@ -166,11 +167,16 @@ class MIDIOutput(lob.OutputInterface):
         self._send_messages = send_messages
         self._velocity_range = velocity_range
         self._pitchbend_range = pitchbend_range
+        self._available_channels = available_channels
+        if available_channels is None:
+            self._available_channels = list(range(16))
 
         if self._active:
             self._out = self._create_output()
 
-        self._free_channels = {i: (-np.inf, -np.inf) for i in range(16)}
+        self._free_channels = {
+            i: (-np.inf, -np.inf) for i in range(len(self._available_channels))
+        }
         self._message_interval = 1 / 10
         self._done = threading.Event()
         self._out_lock = threading.Lock()
@@ -433,12 +439,12 @@ class MIDIOutput(lob.OutputInterface):
             s, e = self._free_channels[ch]
             if start_time > e:
                 self._free_channels[ch] = (start_time, end_time)
-                return int(ch)
+                return self._available_channels[int(ch)]
 
         # steal oldest voice
         ch = np.argmin([s for s, e in self._free_channels.values()])
         self._free_channels[ch] = (start_time, end_time)
-        return ch
+        return self._available_channels[ch]
 
     def play_events(self, events: list[le.LOERICElement], tick: le.TimeDelta | float):
         """Convert events to MIDI messages and send any that are due at *tick*.
