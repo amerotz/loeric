@@ -174,6 +174,20 @@ class LOERICElement:
         self._online_module_signatures = set()
         self._offline_module_signatures = set()
 
+    def __copy__(self):
+        new_obj = type(self).__new__(type(self))
+        new_obj.__dict__ = self.__dict__.copy()
+
+        new_obj._time = self._time
+        new_obj._is_performable = self._is_performable
+        new_obj._duration = self._duration
+
+        new_obj._tags = self._tags.copy()
+        new_obj._online_module_signatures = self._online_module_signatures.copy()
+        new_obj._offline_module_signatures = self._offline_module_signatures.copy()
+
+        return new_obj
+
     def has_signature(self, signature):
         return (
             signature in self._offline_module_signatures

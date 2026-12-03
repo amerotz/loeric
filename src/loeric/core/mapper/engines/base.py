@@ -35,6 +35,7 @@ class LOERICMapperEngine:
     and ``meth:get`` to obtain the resulting values.
     """
 
+    # TODO remove sources and targets
     def __init__(self, sources: list[str], targets: list[str]):
 
         self._parameters: dict[str, lmp.Parameter] = {}

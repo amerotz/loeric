@@ -24,6 +24,9 @@ from pydantic import BaseModel
 
 import loeric.core.element as le
 import loeric.core.paths as lp
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 class BaseModuleConfig(BaseModel):
@@ -131,15 +134,6 @@ class LOERICModule:
 
         return self._process(element, window)
 
-        """
-        # only run the actual loop
-        # if contours are valid
-        if self._has_all_contours:
-        # skip
-        else:
-            return [element]
-        """
-
     def _process(
         self,
         element: le.LOERICElement,
@@ -164,16 +158,27 @@ class LOERICModule:
             self._is_end_of_score = True
 
         # if I saw this already, don't run again
-        if (
-            # bypass this module
-            self._bypass
-            # already seen by module
-            or element.has_signature(self._signature)
-            # does not have required tags
-            or not self._contains_required_tags(element)
-            # is end of score
-            or self._is_end_of_score
-        ):
+        # bypass this module
+        if self._bypass:
+            logger.debug(f"Module {self._name}::{self._signature} is being bypassed.")
+            return [element]
+        # is end of score
+        elif self._is_end_of_score:
+            logger.debug(
+                f"Module {self._name}::{self._signature} has reached end of score."
+            )
+            return [element]
+        # already seen by module
+        elif element.has_signature(self._signature):
+            logger.debug(
+                f"Module {self._name}::{self._signature} has already processed {element}."
+            )
+            return [element]
+        # does not have required tags
+        elif not self._contains_required_tags(element):
+            logger.debug(
+                f"Module {self._name}::{self._signature} cannot process {element} because it requires tags {self._required_tags}."
+            )
             return [element]
 
         # process it
