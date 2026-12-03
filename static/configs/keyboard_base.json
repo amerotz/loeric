@@ -6,6 +6,11 @@
   },
   "groover": {
     "modules": {
+      "transpose": {
+        "tag": "SCORE",
+        "order": 2,
+        "diatonic": false
+      },
       "splitter": {
         "order": 4,
         "bypass": false,
@@ -348,14 +353,12 @@
         "order": 5,
         "bypass": false,
         "bind": "ornaments",
-        "required_tags": ["UNPROC"]
+        "required_tags": ["SCORE", "UNPROC"]
       },
       "drones": {
-        "order": 6,
-        "required_tags": ["UNPROC"]
+        "order": 7,
+        "required_tags": ["SCORE", "UNPROC"]
       },
-
-      "legato#bespoke": { "order": 7, "min": 0.5, "max": 1, "bind": "$legato" },
       "ornament#errors": {
         "order": 19,
         "bypass": false,
@@ -406,9 +409,12 @@
         }
       },
       "legato": { "bypass": true },
-      "transpose": {
-        "order": 2,
-        "diatonic": false
+      "legato#bespoke_legato": {
+        "required_tags": [],
+        "order": 20,
+        "min": 0.5,
+        "max": 1,
+        "bind": "var_legato_bind"
       }
     }
   },
@@ -448,9 +454,9 @@
         "active": true,
         "device": "pulse",
         "channels": 2,
-        "path": "/usr/share/sounds/sf2/TimGM6mb.sf2",
         "velocity_range": [32, 127],
-        "samplerate": 44100
+        "samplerate": 44100,
+        "path": "/usr/share/sounds/sf2/TimGM6mb.sf2"
       }
     }
   },
