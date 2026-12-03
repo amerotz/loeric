@@ -1,0 +1,131 @@
+{
+  "variables": {
+    "var_phrase_length_2": 4,
+    "var_phrase_length_1": 8,
+    "var_velocity_multiplier": 0.75
+  },
+  "groover": {
+    "modules": {
+      "drones": {
+        "data": {
+          "lower": {
+            "allow_root": false,
+            "type": "free",
+            "active": true,
+            "probability_scale": true,
+            "notes": [54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65],
+            "polyphony_min": 2,
+            "polyphony_max": 4,
+            "threshold": 0,
+            "bind": "var_drone_bind",
+            "velocity_multiplier": "var_velocity_multiplier",
+            "notes_per_bar": [2, 1],
+            "notes_per_bar_bind": "var_velocity_bind",
+            "transpose": 0,
+            "delay_range": -0.4,
+            "delay_bind": "var_velocity_bind",
+            "ascending": true
+          }
+        }
+      },
+      "ornament": {
+        "bind": "ornament"
+      },
+      "swing": {
+        "bypass": true
+      },
+      "timing": {
+        "qpm_amount": 20
+      },
+      "legato": {
+        "min": 0.8,
+        "max": 1
+      }
+    }
+  },
+  "player": {
+    "input": {
+      "audio#mic_input": {
+        "device": "snd_rpi_hifiberry_dacplusadcpro",
+        "samplerate": 44100,
+        "analysers": {
+          "better_rms#loudness": {
+            "active": true,
+            "responsiveness": 1,
+            "controls": ["global_intensity", "velocity_tempo_impact"],
+            "windows_per_second": 1,
+            "updates_per_second": 10,
+            "min_recovery": 0.0001,
+            "max_recovery": 0.0001,
+            "min_slack_factor": 0.05,
+            "max_slack_factor": 0.05
+          },
+          "better_rms#tempo": {
+            "active": true,
+            "type": "rms",
+            "responsiveness": 0.7,
+            "controls": ["tempo_intensity"],
+            "windows_per_second": 1,
+            "updates_per_second": 10,
+            "min_recovery": 0.0001,
+            "max_recovery": 0.0001,
+            "min_slack_factor": 0.05,
+            "max_slack_factor": 0.05
+          }
+        }
+      },
+      "midi#main": {
+        "analysers": {
+          "midi_notes": {
+            "active": false
+          },
+          "midi_notes#intensity_velocity_tempo": {
+            "active": true,
+            "responsiveness": 1,
+            "controls": {
+              "global_intensity": "velocity",
+              "velocity_tempo_impact": "velocity"
+            }
+          },
+          "midi_notes#tempo": {
+            "active": true,
+            "responsiveness": 0.7,
+            "controls": { "tempo_intensity": "velocity" }
+          }
+        }
+      }
+    }
+  },
+  "mapper": {
+    "sources": [
+      "global_intensity",
+      "tempo_intensity",
+      "velocity_tempo_impact",
+      "tempo",
+      "velocity",
+      "legato",
+      "drone"
+    ],
+    "targets": [],
+    "rules": [
+      "global_intensity @ [0,0.35]",
+      "global_intensity @ [0.35,0.8] !",
+      "global_intensity @ [0.8,1]",
+      "velocity_tempo_impact @ [0,0.35] > [0.5,0.675]",
+      "velocity_tempo_impact @ [0.35,0.8] > [0.825,0.6]",
+      "velocity_tempo_impact @ [0.8,1] > [0.9,1]",
+      "tempo_intensity @ [0,0.7]",
+      "tempo_intensity @ [0.7,1] !",
+      "0.5 : %drone",
+      "0.5 : %legato",
+      "velocity_tempo_impact @ [0,0.35] : %velocity,%tempo",
+      "velocity_tempo_impact @ [0.35,0.8] : %velocity,%tempo",
+      "velocity_tempo_impact @ [0.8,1.0] : %velocity,%tempo",
+      "global_intensity @ [0,0.35] ~ velocity,legato,drone",
+      "global_intensity @ [0.35,0.8] ~ velocity,legato,drone",
+      "global_intensity @ [0.8,1] ~ velocity,legato,drone",
+      "tempo_intensity @ [0,0.7] ~ tempo",
+      "tempo_intensity @ [0.7,1] ~ tempo"
+    ]
+  }
+}
