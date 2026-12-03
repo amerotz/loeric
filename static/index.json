@@ -1,4 +1,13 @@
 {
+  "Bass - The Bonniest Lass in All the World": {
+    "configs": [
+      "interactive_phrasing.json",
+      "errors.json",
+      "passaggi.json",
+      "continuo.json"
+    ],
+    "default": ""
+  },
   "The Bonniest Lass in All the World": {
     "configs": ["interactive_phrasing.json", "errors.json", "passaggi.json"],
     "default": ""
