@@ -2,7 +2,13 @@
   "variables": {
     "var_phrase_length_2": 4,
     "var_phrase_length_1": 8,
-    "var_velocity_multiplier": 0.75
+    "var_velocity_multiplier": 0.75,
+    "var_drone_bind": "$drone",
+    "var_velocity_bind": "$velocity",
+    "var_swing_bind": "$swing",
+    "var_tempo_bind": "$tempo",
+    "var_legato_bind": "$legato",
+    "var_ornament_bind": "ornament"
   },
   "groover": {
     "modules": {
@@ -19,8 +25,10 @@
             "threshold": 0,
             "bind": "var_drone_bind",
             "velocity_multiplier": "var_velocity_multiplier",
-            "notes_per_bar": [2, 1],
-            "notes_per_bar_bind": "var_velocity_bind",
+            "notes_per_bar": [
+              0.66, 1, 1, 1, 1, 3, 3, 2, 2, 2, 1, 3, 3, 3, 3, 4, 4, 4, 4
+            ],
+            "notes_per_bar_bind": "notes_per_bar",
             "transpose": 0,
             "delay_range": -0.4,
             "delay_bind": "var_velocity_bind",
@@ -40,6 +48,42 @@
       "legato": {
         "min": 0.8,
         "max": 1
+      }
+    }
+  },
+  "contours": {
+    "notes_per_bar": {
+      "recipe": {
+        "smooth": {
+          "contours": {
+            "divide": {
+              "contours": {
+                "clamp": {
+                  "contours": {
+                    "duration": {
+                      "absolute": true
+                    }
+                  },
+                  "low": 0,
+                  "high": 4
+                },
+                "divide": {
+                  "contours": {
+                    "bar_length": {},
+                    "pattern": {
+                      "mean": [2.0],
+                      "std": [0.0],
+                      "std_scale": 1,
+                      "normalize": false,
+                      "period": 1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "window": 2
+        }
       }
     }
   },

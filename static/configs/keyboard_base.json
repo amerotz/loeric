@@ -420,9 +420,36 @@
   },
   "player": {
     "input": {
-      "midi#joystick": {
+      "audio#mic_input": {
         "active": true,
-        "port": "SL:SL LINK 32:2",
+        "device": "snd_rpi_hifiberry_dacplusadcpro",
+        "analysers": {
+	      "better_rms#loudness": {
+            "active": false
+          },
+	      "better_rms#tempo": {
+            "active": false
+          },
+          "rms#loudness": {
+            "active": true,
+            "responsiveness": 1,
+            "controls": ["global_intensity", "velocity_tempo_impact"],
+            "windows_per_second": 30,
+            "updates_per_second": 30
+          },
+          "rms#tempo": {
+            "active": true,
+            "type": "rms",
+            "responsiveness": 0.7,
+            "controls": ["tempo_intensity"],
+            "windows_per_second": 30,
+            "updates_per_second": 30
+          }
+        }
+      },
+      "midi#joystick": {
+        "active": false,
+        "port": "SL:SL LINK 28:2",
         "analysers": {
           "midi_cc": {
             "active": true,
@@ -441,19 +468,26 @@
         "analysers": {
           "midi_notes": {
             "active": true,
-            "responsiveness": 0.5,
-            "controls": {
-              "intensity": "velocity"
-            }
+            "responsiveness": 0.5
+            
           }
         }
       }
     },
     "output": {
+      "midi": {
+        "active": true,
+        "port": "Continuum 700179:Continuum 700179 MIDI 1 36:0",
+        "pitchbend_range": 48,
+        "controls":{
+          "$velocity": 1
+        }
+      },
       "soundfont": {
         "active": true,
         "device": "pulse",
         "channels": 2,
+        "gain": 1.5,
         "velocity_range": [32, 127],
         "samplerate": 44100,
         "path": "/usr/share/sounds/sf2/TimGM6mb.sf2"
