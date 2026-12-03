@@ -47,18 +47,18 @@ class BaseDroneConfig(pdt.BaseModel):
 class FreeDroneConfig(BaseDroneConfig):
 
     type: Literal["free"]
-    sync_with_notes: bool = False
-    notes_per_bar: list[int]
+    notes_per_bar: list[float]
     notes_per_bar_bind: str
-    ascending: bool
     delay_bind: Optional[str] = None
     delay_range: Optional[float] = None
+    sync_with_notes: bool = False
+    ascending: bool
 
 
 class BowedDroneConfig(BaseDroneConfig):
 
     type: Literal["bowed"]
-    notes_per_bar: list[int]
+    notes_per_bar: list[float]
     notes_per_bar_bind: str
     delay_bind: Optional[str] = None
     delay_range: Optional[float] = None
